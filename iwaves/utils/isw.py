@@ -94,8 +94,8 @@ def calc_alpha(phi, c, N2, dz):
     Holloway et al 1999 nonlinearity parameter
     """
     phi_z = np.gradient(phi,-np.abs(dz))
-    num = 3*c*np.trapz( phi_z**3., dx=dz)
-    den = 2*np.trapz( phi_z**2., dx=dz)
+    num = 3*c*np.trapezoid( phi_z**3., dx=dz)
+    den = 2*np.trapezoid( phi_z**2., dx=dz)
 
     return num/den
 
@@ -103,8 +103,8 @@ def calc_r20(phi, c, N2, dz):
     phi_z = np.gradient(phi,-np.abs(dz))
     S_20 = calc_S20(phi, c, N2, dz)
 
-    num = c*np.trapz( phi*S_20, dx=dz)
-    den = 2*np.trapz( phi_z**2., dx=dz)
+    num = c*np.trapezoid( phi*S_20, dx=dz)
+    den = 2*np.trapezoid( phi_z**2., dx=dz)
     return num/den
 
 def calc_alpha_wshear(phi, c, U, dz):
@@ -115,8 +115,8 @@ def calc_alpha_wshear(phi, c, U, dz):
     E = c/(c-U) * phi
     E_z = np.gradient(E, -np.abs(dz))
     
-    num = 3*np.trapz((c-U)**2. * E_z**3., dx = np.abs(dz))
-    den = 2*np.trapz((c-U) * E_z**2., dx = np.abs(dz)) 
+    num = 3*np.trapezoid((c-U)**2. * E_z**3., dx = np.abs(dz))
+    den = 2*np.trapezoid((c-U) * E_z**2., dx = np.abs(dz)) 
 
     return num/den
 
@@ -128,8 +128,8 @@ def calc_alpha_wshear_liu(phi, c, U, dz):
     phi_z = np.gradient(phi, -np.abs(dz))
     Uz = np.gradient(U, -np.abs(dz))
 
-    num = 3*c*np.trapz( 1/(c-U) * (phi_z - Uz/(U-c)*phi)**3., dx = np.abs(dz))
-    den = 2*np.trapz( 1/(c-U) * (phi_z - Uz/(U-c)*phi)**2., dx = np.abs(dz))
+    num = 3*c*np.trapezoid( 1/(c-U) * (phi_z - Uz/(U-c)*phi)**3., dx = np.abs(dz))
+    den = 2*np.trapezoid( 1/(c-U) * (phi_z - Uz/(U-c)*phi)**2., dx = np.abs(dz))
 
     return num/den
 
@@ -138,15 +138,15 @@ def calc_alpha_wshear_old(phi, c, U, dz):
     alpha with shear (see Grimshaw 2004)
     """
     phi_z = np.gradient(phi,-np.abs(dz))
-    num = 3*np.trapz((c-U)**2. * phi_z**3., dx=np.abs(dz))
-    den = 2*np.trapz( (c-U) * phi_z**2., dx=np.abs(dz))
+    num = 3*np.trapezoid((c-U)**2. * phi_z**3., dx=np.abs(dz))
+    den = 2*np.trapezoid( (c-U) * phi_z**2., dx=np.abs(dz))
 
     return num/den
 
 def calc_beta_wshear(phi, c, U, dz):
     phi_z = np.gradient(phi, -np.abs(dz))
-    num = np.trapz( (c-U)**2. * phi**2., dx=np.abs(dz))
-    den = 2*np.trapz( (c-U) * phi_z**2., dx=np.abs(dz))
+    num = np.trapezoid( (c-U)**2. * phi**2., dx=np.abs(dz))
+    den = 2*np.trapezoid( (c-U) * phi_z**2., dx=np.abs(dz))
 
     return num/den
 
@@ -155,19 +155,19 @@ def calc_r10(phi, c, N2, dz):
     alpha in most other papers
     """
     phi_z = np.gradient(phi,-np.abs(dz))
-    num = -3*np.trapz( phi_z**3., dx=np.abs(dz))
-    den = 4*np.trapz( phi_z**2., dx=np.abs(dz))
+    num = -3*np.trapezoid( phi_z**3., dx=np.abs(dz))
+    den = 4*np.trapezoid( phi_z**2., dx=np.abs(dz))
 
     #N2_z = np.gradient(N2,-dz)
     #S10 = N2_z/c**3*phi**2
-    #num = c*np.trapz(phi*S10, dx=dz)
-    #den = 2*np.trapz(phi_z**2., dx=dz)
+    #num = c*np.trapezoid(phi*S10, dx=dz)
+    #den = 2*np.trapezoid(phi_z**2., dx=dz)
     return num/den
 
 def calc_r01(phi, c, dz):
     phi_z = np.gradient(phi, -np.abs(dz))
-    num = -c*np.trapz( phi**2., dx=np.abs(dz))
-    den = 2*np.trapz( phi_z**2., dx=np.abs(dz))
+    num = -c*np.trapezoid( phi**2., dx=np.abs(dz))
+    den = 2*np.trapezoid( phi_z**2., dx=np.abs(dz))
     #num = -c*np.sum( phi**2. * dz)
     #den = 2*np.sum( phi_z**2. * dz)
 
@@ -362,8 +362,8 @@ def wave_delta_star(phi, dz):
     
     dphi = np.gradient(phi, dz)
     
-    num = np.trapz( np.power(dphi,3.), dx=dz)
-    den = np.trapz( np.power(dphi,2.), dx=dz)
+    num = np.trapezoid( np.power(dphi,3.), dx=dz)
+    den = np.trapezoid( np.power(dphi,2.), dx=dz)
 
     return 1.5*num/den
  
@@ -373,8 +373,8 @@ def wave_delta(phi, dz, a0):
     """
     dphi = np.gradient(phi, dz)
     
-    num = np.trapz( np.power(dphi,3.), dx=dz)
-    den = np.trapz( np.power(dphi,2.), dx=dz)
+    num = np.trapezoid( np.power(dphi,3.), dx=dz)
+    den = np.trapezoid( np.power(dphi,2.), dx=dz)
 
     return -a0 * num/den
 
@@ -385,8 +385,8 @@ def wave_epsilon_star(phi, dz, C0):
     
     dphi = np.gradient(phi, dz)
     
-    num = np.trapz( phi**2., dx=dz)
-    den = np.trapz( dphi**2., dx=dz)
+    num = np.trapezoid( phi**2., dx=dz)
+    den = np.trapezoid( dphi**2., dx=dz)
     
     return  C0/2 * num / den
 
@@ -398,8 +398,8 @@ def wave_epsilon(phi, dz, Lw):
     
     dphi = np.gradient(phi, dz)
     
-    num = np.trapz( phi**2., dx=dz)
-    den = np.trapz( dphi**2., dx=dz)
+    num = np.trapezoid( phi**2., dx=dz)
+    den = np.trapezoid( dphi**2., dx=dz)
     
     return np.sqrt( 3.0/Lw**2 * num / den)
 
@@ -410,8 +410,8 @@ def wave_he(phi, dz):
     
     dphi = np.gradient(phi, dz)
     
-    num = np.trapz( phi**2., dx=dz)
-    den = np.trapz( dphi**2., dx=dz)
+    num = np.trapezoid( phi**2., dx=dz)
+    den = np.trapezoid( dphi**2., dx=dz)
     
     return np.sqrt(3.0 * num / den)
 
